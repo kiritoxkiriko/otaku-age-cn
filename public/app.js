@@ -504,7 +504,7 @@
       (diff === 0 ? "（和实际年龄一模一样）" : `（实际年龄${diff > 0 ? `+${diff}` : diff}岁）`) +
       (found.length ? `\n类型：${found.map((t) => t.name).join("·")}` : "") +
       (diff === 0 ? `\n答了${n}题就被精准看穿了` : `\n答了${n}题测出来的`) +
-      " #宅龄诊断";
+      " #御宅年龄诊断";
     $("share").href = "https://x.com/intent/post?" + new URLSearchParams({ text, url: location.origin + location.pathname });
     show("result");
   }
@@ -520,7 +520,7 @@
     $("pyramid").hidden = true;
     renderList("r-hamatta", []);
     renderList("r-mita", []);
-    const text = "测了一下宅龄，结果宅的大门还没打开 #宅龄诊断";
+    const text = "测了一下御宅年龄，结果宅的大门还没打开 #御宅年龄诊断";
     $("share").href = "https://x.com/intent/post?" + new URLSearchParams({ text, url: location.origin + location.pathname });
     show("result");
   }
