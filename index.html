@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>宅龄诊断</title>
+  <meta name="description" content="用沉迷过、看过玩过、只听过名字、不知道来回答流行过的宅系作品，测出你的宅龄。">
+  <meta property="og:title" content="宅龄诊断">
+  <meta property="og:description" content="用沉迷过、看过玩过、只听过名字、不知道来回答流行过的宅系作品，测出你的宅龄。">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#7fd3ad">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍈</text></svg>">
+  <link rel="preload" href="fonts/HannariMincho-Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="sheet">
+    <!-- 开始 -->
+    <section id="start" class="screen">
+      <p class="form-no">宅龄诊断票</p>
+      <p class="desc">会一部一部出现流行过的宅系作品。<br>一路答下去，测出你的宅龄。<small>按初中开始入坑来计算。</small></p>
+      <button class="primary" id="go" type="button" disabled>开始</button>
+    </section>
+
+    <!-- 答题 -->
+    <section id="quiz" class="screen" hidden>
+      <div class="conf">
+        <span class="conf-lab">把握度</span>
+        <span class="meter" aria-hidden="true"><i id="conf-bar"></i></span>
+        <span class="conf-pct" id="conf-pct">0%</span>
+      </div>
+      <p class="count">第 <span id="q-no">1</span> 题</p>
+      <p class="meta" id="q-meta"></p>
+      <p class="probe" id="q-probe" hidden>说起来，</p>
+      <h1 class="work" id="q-title"></h1>
+      <p class="probe probe-suf" id="q-probe-suf" hidden>你也喜欢吗？</p>
+      <div class="answers" role="group" aria-label="回答">
+        <button type="button" data-a="3" class="a3">沉迷过</button>
+        <button type="button" data-a="2" class="a2">看过·玩过</button>
+        <button type="button" data-a="1" class="a1">只听过名字</button>
+        <button type="button" data-a="0" class="a0">不知道</button>
+      </div>
+      <button class="back" id="prev" type="button">回上一题</button>
+
+      <div class="everyone" id="everyone" hidden>
+        <p class="ev-title">上一题「<span id="ev-name"></span>」<br>大家的选择<span class="ev-n" id="ev-n"></span></p>
+        <ul id="ev-bars"></ul>
+      </div>
+    </section>
+
+    <!-- 猜测 -->
+    <section id="guess" class="screen" hidden>
+      <p class="form-no" id="g-head">我知道了</p>
+      <p class="r-label">你的宅龄是</p>
+      <p class="r-age"><span id="g-age">--</span><small>岁</small></p>
+      <p class="g-ask" id="g-ask">和你的实际年龄一样吗？</p>
+      <div class="g-buttons" id="g-buttons">
+        <button class="primary" id="g-same" type="button">一样！</button>
+        <button class="sub" id="g-diff" type="button">不一样</button>
+      </div>
+      <div class="g-real" id="g-real" hidden>
+        <div class="field">
+          <label for="real-age">实际年龄</label>
+          <span class="box">
+            <input id="real-age" type="text" inputmode="numeric" autocomplete="off" placeholder="30" maxlength="4">
+            <span class="unit">岁</span>
+          </span>
+        </div>
+        <p class="note" id="real-note"></p>
+        <button class="primary" id="g-ok" type="button" disabled>确定</button>
+      </div>
+    </section>
+
+    <!-- 结果 -->
+    <section id="result" class="screen" hidden>
+      <p class="form-no">诊断结果</p>
+      <p class="r-label">你的宅龄是</p>
+      <p class="r-age"><span id="r-age">--</span><small>岁</small></p>
+      <p class="r-diff" id="r-diff"></p>
+      <p class="r-comment" id="r-comment"></p>
+      <div class="r-types" id="r-types" hidden>
+        <p class="r-label">你是…</p>
+        <ul id="r-types-list"></ul>
+      </div>
+      <p class="r-peak" id="r-peak"></p>
+      <div class="r-list" id="r-hamatta-box" hidden>
+        <h2>沉迷过的作品</h2>
+        <ul id="r-hamatta"></ul>
+      </div>
+      <div class="r-list" id="r-mita-box" hidden>
+        <h2>看过·玩过的作品</h2>
+        <ul id="r-mita"></ul>
+      </div>
+      <div class="pyramid" id="pyramid" hidden>
+        <h2>宅系人口金字塔</h2>
+        <p class="py-pos" id="py-pos"></p>
+        <div class="py-head"><span>实际年龄</span><span></span><span>宅龄</span></div>
+        <div id="py-rows"></div>
+        <p class="py-n" id="py-n"></p>
+      </div>
+      <div class="r-actions">
+        <button class="sub" id="again" type="button">再测一次</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p id="foot-wiki" hidden>作品名链接到 <a href="https://ja.wikipedia.org/" rel="noopener">日文维基百科</a>。</p>
+    <p>原作：<a href="https://otaku-age.pages.dev/" target="_blank" rel="noopener">オタク年齢診断</a>（<a href="https://x.com/sugi_tea_sugi" target="_blank" rel="noopener">作者 X</a>）<span id="share-wrap" hidden>　<a id="share" href="#" target="_blank" rel="noopener">分享结果到 X</a></span></p>
+    <p>字体：はんなり明朝（<a href="fonts/IPA_Font_License_Agreement_v1.0.txt">IPA 字体许可协议</a>）</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
