@@ -1,8 +1,0 @@
-node_modules
-.wrangler
-scripts
-package.json
-package-lock.json
-wrangler.toml
-.gitignore
-.assetsignore

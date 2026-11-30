@@ -4,8 +4,8 @@
   "version": "1.0.0",
   "description": "宅龄诊断中文版（翻译自 otaku-age.pages.dev）",
   "scripts": {
-    "dev": "wrangler pages dev . --kv OTAKU_KV --persist-to .wrangler/state",
-    "deploy": "wrangler pages deploy ."
+    "dev": "wrangler pages dev public --kv OTAKU_KV --persist-to .wrangler/state",
+    "deploy": "wrangler pages deploy public --project-name otaku-age-cn --branch main"
   },
   "devDependencies": {
     "wrangler": "^4.169.1"

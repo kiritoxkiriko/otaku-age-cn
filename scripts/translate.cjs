@@ -7,8 +7,8 @@ const BASE = "http://127.0.0.1:3425/v1";
 const MODEL = "lingzhi/deepseek-v4.1-flash";
 const CONCURRENCY = 8;
 const BATCH = 20;
-const SRC = path.resolve(__dirname, "../data");
-const OUT = path.resolve(__dirname, "../data/zh.json");
+const SRC = path.resolve(__dirname, "../public/data");
+const OUT = path.resolve(__dirname, "../public/data/zh.json");
 
 const works = JSON.parse(fs.readFileSync(path.join(SRC, "works.json"), "utf8"));
 const types = JSON.parse(fs.readFileSync(path.join(SRC, "types.json"), "utf8"));

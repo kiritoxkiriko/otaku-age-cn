@@ -1,8 +1,8 @@
 name = "otaku-age-cn"
 compatibility_date = "2026-11-01"
-pages_build_output_dir = "."
+pages_build_output_dir = "public"
 
 # 「大家的选择」和人口金字塔的统计数据
 [[kv_namespaces]]
 binding = "OTAKU_KV"
-id = "REPLACE_WITH_KV_ID"
+id = "524f8241666d4f6c9451b42409122d04"
